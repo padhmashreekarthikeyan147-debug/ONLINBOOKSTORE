@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium book details page for an online bookstore">
+    <title>Atomic Habits | Online Book Store</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --page-bg: #f5f5f5;
+            --card-bg: #ffffff;
+            --primary: #198754;
+            --primary-dark: #146c43;
+            --secondary: #0d6efd;
+            --text-dark: #212529;
+            --text-muted: #6c757d;
+            --border: #dee2e6;
+            --price: #dc3545;
+            --warning: #f5a623;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--page-bg);
+            color: var(--text-dark);
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .site-header {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 3px 14px rgba(33, 37, 41, 0.06);
+        }
+
+        .navbar-brand {
+            color: var(--text-dark);
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+        }
+
+        .navbar-brand:hover {
+            color: var(--primary);
+        }
+
+        .brand-icon {
+            display: inline-grid;
+            width: 42px;
+            height: 42px;
+            margin-right: 8px;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .nav-link {
+            color: #495057;
+            font-weight: 600;
+            padding: 0.75rem 0.9rem !important;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .search-control {
+            min-width: 250px;
+            border-radius: 10px 0 0 10px;
+        }
+
+        .search-button {
+            border-radius: 0 10px 10px 0;
+        }
+
+        .cart-link {
+            position: relative;
+            font-size: 1.25rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -7px;
+            right: -10px;
+            min-width: 19px;
+            height: 19px;
+            padding: 0 5px;
+            border-radius: 20px;
+            background: var(--price);
+            color: #ffffff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            line-height: 19px;
+            text-align: center;
+        }
+
+        .breadcrumb-wrap {
+            padding: 1.35rem 0 0.75rem;
+        }
+
+        .breadcrumb {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb-item a {
+            color: var(--text-muted);
+        }
+
+        .breadcrumb-item a:hover {
+            color: var(--primary);
+        }
+
+        .premium-card {
+            border: 1px solid rgba(222, 226, 230, 0.9);
+            border-radius: 15px;
+            background: var(--card-bg);
+            box-shadow: 0 8px 28px rgba(33, 37, 41, 0.07);
+        }
+
+        .book-cover-panel {
+            position: relative;
+            min-height: 100%;
+            padding: 2rem;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .book-image-frame {
+            display: flex;
+            min-height: 520px;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #f1f3f5;
+        }
+
+        .book-cover {
+            width: auto;
+            max-width: 100%;
+            max-height: 500px;
+            border-radius: 6px;
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.22);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .book-image-frame:hover .book-cover {
+            transform: scale(1.045);
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.27);
+        }
+
+        .book-badge {
+            position: absolute;
+            top: 1.25rem;
+            left: 1.25rem;
+            z-index: 2;
+            padding: 0.55rem 0.85rem;
+            border-radius: 9px;
+            background: #ffc107;
+            color: #212529;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .wishlist-button {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            z-index: 2;
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            background: #ffffff;
+            color: #495057;
+            font-size: 1.15rem;
+            box-shadow: 0 5px 15px rgba(33, 37, 41, 0.12);
+            transition: all 0.25s ease;
+        }
+
+        .wishlist-button:hover {
+            border-color: var(--price);
+            background: var(--price);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .book-details {
+            padding: 2.1rem;
+        }
+
+        .book-category {
+            display: inline-block;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+        }
+
+        .book-title {
+            margin-bottom: 0.5rem;
+            font-size: clamp(2rem, 4vw, 3.15rem);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -1.3px;
+        }
+
+        .book-author {
+            color: var(--text-muted);
+            font-size: 1.08rem;
+        }
+
+        .book-author a {
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        .rating-stars {
+            color: var(--warning);
+            letter-spacing: 1px;
+        }
+
+        .rating-value {
+            font-weight: 800;
+        }
+
+        .review-link {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .review-link:hover {
+            color: var(--secondary);
+        }
+
+        .price-box {
+            margin: 1.25rem 0;
+            padding: 1rem 1.1rem;
+            border: 1px solid #f1d2d5;
+            border-radius: 12px;
+            background: #fff8f8;
+        }
+
+        .current-price {
+            color: var(--price);
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .original-price {
+            margin-left: 0.55rem;
+            color: var(--text-muted);
+            font-size: 1rem;
+            text-decoration: line-through;
+        }
+
+        .discount-badge {
+            margin-left: 0.55rem;
+            padding: 0.35rem 0.55rem;
+            border-radius: 7px;
+            background: #d1e7dd;
+            color: #0f5132;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        .tax-text {
+            margin-bottom: 0;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        .book-summary {
+            color: #495057;
+            font-size: 0.98rem;
+        }
+
+        .detail-list {
+            margin: 1.2rem 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 145px 1fr;
+            gap: 1rem;
+            padding: 0.63rem 0;
+            border-bottom: 1px solid #edf0f2;
+            font-size: 0.92rem;
+        }
+
+        .detail-label {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .detail-value {
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .stock-status {
+            color: var(--primary);
+        }
+
+        .service-grid {
+            margin: 1.25rem 0;
+        }
+
+        .service-item {
+            display: flex;
+            height: 100%;
+            align-items: flex-start;
+            gap: 0.65rem;
+            padding: 0.85rem;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: #fafafa;
+        }
+
+        .service-icon {
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+
+        .service-title {
+            margin-bottom: 0.1rem;
+            font-size: 0.88rem;
+            font-weight: 800;
+        }
+
+        .service-text {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.76rem;
+        }
+
+        .quantity-control {
+            width: 95px;
+            border-radius: 10px;
+        }
+
+        .action-buttons .btn {
+            min-height: 48px;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: all 0.25s ease;
+        }
+
+        .action-buttons .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(33, 37, 41, 0.12);
+        }
+
+        .btn-buy {
+            border-color: #ffc107;
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .btn-buy:hover {
+            border-color: #e5ac00;
+            background: #e5ac00;
+            color: #212529;
+        }
+
+        .section-card {
+            margin-top: 1.5rem;
+            overflow: hidden;
+        }
+
+        .nav-tabs {
+            padding: 0 1.5rem;
+            border-bottom-color: var(--border);
+            background: #fbfbfb;
+        }
+
+        .nav-tabs .nav-link {
+            margin-bottom: -1px;
+            border: 0;
+            border-bottom: 3px solid transparent;
+            border-radius: 0;
+            color: var(--text-muted);
+        }
+
+        .nav-tabs .nav-link.active {
+            border-bottom-color: var(--primary);
+            background: transparent;
+            color: var(--primary);
+        }
+
+        .tab-content {
+            padding: 1.75rem;
+        }
+
+        .highlight-list {
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .highlight-list li {
+            position: relative;
+            margin-bottom: 0.6rem;
+            padding-left: 1.6rem;
+        }
+
+        .highlight-list li::before {
+            position: absolute;
+            top: 1px;
+            left: 0;
+            color: var(--primary);
+            font-family: "bootstrap-icons";
+            font-weight: 700;
+            content: "\f26e";
+        }
+
+        .specification-table th {
+            width: 36%;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .specification-table td {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .author-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+        }
+
+        .author-avatar {
+            display: grid;
+            width: 82px;
+            height: 82px;
+            flex: 0 0 82px;
+            place-items: center;
+            border-radius: 50%;
+            background: #e9f6ef;
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .section-title {
+            margin-bottom: 1.4rem;
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+        }
+
+        .benefit-card {
+            height: 100%;
+            padding: 1.35rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: #ffffff;
+            text-align: center;
+            transition: all 0.25s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(33, 37, 41, 0.08);
+        }
+
+        .benefit-card i {
+            display: inline-grid;
+            width: 52px;
+            height: 52px;
+            margin-bottom: 0.8rem;
+            place-items: center;
+            border-radius: 50%;
+            background: #e9f6ef;
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+
+        .benefit-card h3 {
+            margin-bottom: 0.35rem;
+            font-size: 0.96rem;
+            font-weight: 800;
+        }
+
+        .benefit-card p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        .reviews-summary {
+            padding: 1.5rem;
+            border-radius: 13px;
+            background: #f8f9fa;
+            text-align: center;
+        }
+
+        .rating-large {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .review-card {
+            height: 100%;
+            padding: 1.25rem;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: #ffffff;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .review-avatar {
+            display: grid;
+            width: 46px;
+            height: 46px;
+            flex: 0 0 46px;
+            place-items: center;
+            border-radius: 50%;
+            background: #e9ecef;
+            color: #495057;
+            font-weight: 800;
+        }
+
+        .review-name {
+            margin: 0;
+            font-size: 0.95rem;
+            font-weight: 800;
+        }
+
+        .review-date {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        .verified-badge {
+            color: var(--primary);
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .review-text {
+            margin: 0.9rem 0 0;
+            color: #495057;
+            font-size: 0.9rem;
+        }
+
+        .related-book-card {
+            height: 100%;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .related-book-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 32px rgba(33, 37, 41, 0.12);
+        }
+
+        .related-image-wrap {
+            display: flex;
+            height: 280px;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #f1f3f5;
+        }
+
+        .related-image {
+            width: auto;
+            max-width: 88%;
+            height: 245px;
+            object-fit: contain;
+            border-radius: 4px;
+            box-shadow: 0 9px 21px rgba(0, 0, 0, 0.18);
+            transition: transform 0.35s ease;
+        }
+
+        .related-book-card:hover .related-image {
+            transform: scale(1.05);
+        }
+
+        .related-book-card .card-body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .related-title {
+            min-height: 48px;
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .related-author {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .related-price {
+            margin-top: auto;
+            color: var(--price);
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .newsletter {
+            margin-top: 3rem;
+            padding: 2.5rem;
+            border-radius: 15px;
+            background: #1f2a24;
+            color: #ffffff;
+            box-shadow: 0 14px 34px rgba(33, 37, 41, 0.15);
+        }
+
+        .newsletter h2 {
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .newsletter p {
+            margin-bottom: 0;
+            color: #c9d1cc;
+        }
+
+        .newsletter .form-control {
+            min-height: 50px;
+            border: 0;
+            border-radius: 10px 0 0 10px;
+        }
+
+        .newsletter .btn {
+            min-height: 50px;
+            border-radius: 0 10px 10px 0;
+            font-weight: 700;
+        }
+
+        .site-footer {
+            margin-top: 3rem;
+            padding-top: 3.5rem;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-title {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            font-weight: 800;
+        }
+
+        .footer-links {
+            padding: 0;
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.55rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-contact {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .social-link {
+            display: inline-grid;
+            width: 38px;
+            height: 38px;
+            margin-right: 0.35rem;
+            place-items: center;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            color: #495057;
+            transition: all 0.25s ease;
+        }
+
+        .social-link:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            margin-top: 2.5rem;
+            padding: 1.2rem 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 991.98px) {
+            .search-control {
+                min-width: 0;
+            }
+
+            .navbar-collapse {
+                padding-top: 1rem;
+            }
+
+            .book-image-frame {
+                min-height: 450px;
+            }
+
+            .book-cover {
+                max-height: 420px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .book-cover-panel,
+            .book-details {
+                padding: 1.35rem;
+            }
+
+            .book-image-frame {
+                min-height: 400px;
+            }
+
+            .book-cover {
+                max-height: 370px;
+            }
+
+            .book-title {
+                font-size: 2rem;
+            }
+
+            .detail-row {
+                grid-template-columns: 120px 1fr;
+            }
+
+            .action-buttons .btn,
+            .quantity-control {
+                width: 100%;
+            }
+
+            .nav-tabs {
+                flex-wrap: nowrap;
+                padding: 0 0.5rem;
+                overflow-x: auto;
+            }
+
+            .nav-tabs .nav-link {
+                white-space: nowrap;
+            }
+
+            .tab-content {
+                padding: 1.2rem;
+            }
+
+            .newsletter {
+                padding: 1.6rem;
+                text-align: center;
+            }
+
+            .newsletter p {
+                margin-bottom: 1.2rem;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .book-image-frame {
+                min-height: 350px;
+            }
+
+            .book-cover {
+                max-height: 320px;
+            }
+
+            .current-price {
+                font-size: 1.65rem;
+            }
+
+            .detail-row {
+                display: block;
+            }
+
+            .detail-label {
+                display: block;
+                margin-bottom: 0.2rem;
+            }
+
+            .author-box {
+                display: block;
+            }
+
+            .author-avatar {
+                margin-bottom: 1rem;
+            }
+
+            .newsletter .input-group {
+                display: block;
+            }
+
+            .newsletter .form-control,
+            .newsletter .btn {
+                width: 100%;
+                border-radius: 10px;
+            }
+
+            .newsletter .btn {
+                margin-top: 0.6rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header sticky-top">
+        <nav class="navbar navbar-expand-lg bg-white" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="#">
+                    <span class="brand-icon"><i class="bi bi-book-half"></i></span>
+                    Online Book Store
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#mainNavigation" aria-controls="mainNavigation"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavigation">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="#">Books</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Categories</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">New Arrivals</a></li>
+                    </ul>
+
+                    <form class="d-flex me-lg-3 my-3 my-lg-0" role="search">
+                        <div class="input-group">
+                            <input class="form-control search-control" type="search"
+                                   placeholder="Search books or authors" aria-label="Search books">
+                            <button class="btn btn-success search-button" type="submit"
+                                    aria-label="Submit search">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="d-flex align-items-center gap-3">
+                        <a class="text-dark fw-semibold" href="#">
+                            <i class="bi bi-person me-1"></i> Login
+                        </a>
+                        <a class="cart-link text-dark" href="#" aria-label="Shopping cart">
+                            <i class="bi bi-bag"></i>
+                            <span class="cart-count">2</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <nav class="breadcrumb-wrap" aria-label="Breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Books</a></li>
+                    <li class="breadcrumb-item"><a href="#">Self-Help</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Atomic Habits</li>
+                </ol>
+            </nav>
+
+            <section class="premium-card overflow-hidden" aria-labelledby="book-title">
+                <div class="row g-0">
+                    <div class="col-lg-5">
+                        <div class="book-cover-panel">
+                            <span class="book-badge">
+                                <i class="bi bi-award-fill me-1"></i> BEST SELLER
+                            </span>
+
+                            <button class="wishlist-button" type="button" aria-label="Add to wishlist">
+                                <i class="bi bi-heart"></i>
+                            </button>
+
+                            <div class="book-image-frame">
+                                <img class="book-cover"
+                                     src="src_book_img/Atomic_habits.jpg"
+                                     alt="Atomic Habits book cover by James Clear">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="book-details">
+                            <span class="book-category">Self-Help · Personal Development</span>
+
+                            <h1 class="book-title" id="book-title">Atomic Habits</h1>
+
+                            <p class="book-author">
+                                An Easy &amp; Proven Way to Build Good Habits &amp; Break Bad Ones
+                                <br>
+                                By <a href="#">James Clear</a>
+                            </p>
+
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <span class="rating-value">4.8</span>
+                                <span class="rating-stars" aria-label="4.8 out of 5 stars">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-half"></i>
+                                </span>
+                                <a class="review-link" href="#customer-reviews">12,486 reviews</a>
+                            </div>
+
+                            <div class="price-box">
+                                <div class="d-flex flex-wrap align-items-center">
+                                    <span class="current-price">₹499</span>
+                                    <span class="original-price">₹799</span>
+                                    <span class="discount-badge">38% OFF</span>
+                                </div>
+                                <p class="tax-text">Inclusive of all taxes</p>
+                            </div>
+
+                            <p class="book-summary">
+                                James Clear presents a practical framework for improving every day.
+                                This international bestseller explains how tiny changes in behaviour
+                                can create remarkable long-term results in work, health and life.
+                            </p>
+
+                            <div class="detail-list">
+                                <div class="detail-row">
+                                    <span class="detail-label">Category</span>
+                                    <span class="detail-value">Self-Help</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Publisher</span>
+                                    <span class="detail-value">Avery Publishing Group</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Language</span>
+                                    <span class="detail-value">English</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">ISBN</span>
+                                    <span class="detail-value">978-0735211292</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Pages</span>
+                                    <span class="detail-value">320 pages</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Published</span>
+                                    <span class="detail-value">16 October 2018</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Availability</span>
+                                    <span class="detail-value stock-status">
+                                        <i class="bi bi-check-circle-fill me-1"></i> In Stock
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="row g-2 service-grid">
+                                <div class="col-sm-4">
+                                    <div class="service-item">
+                                        <i class="bi bi-truck service-icon"></i>
+                                        <div>
+                                            <div class="service-title">Free Shipping</div>
+                                            <p class="service-text">Delivery in 3–5 days</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <div class="service-item">
+                                        <i class="bi bi-cash-coin service-icon"></i>
+                                        <div>
+                                            <div class="service-title">Cash on Delivery</div>
+                                            <p class="service-text">Available in your area</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <div class="service-item">
+                                        <i class="bi bi-arrow-counterclockwise service-icon"></i>
+                                        <div>
+                                            <div class="service-title">Easy Returns</div>
+                                            <p class="service-text">7-day return policy</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons">
+                                <div class="row g-2">
+                                    <div class="col-sm-auto">
+                                        <label class="visually-hidden" for="quantity">Quantity</label>
+                                        <select class="form-select quantity-control" id="quantity">
+                                            <option selected>Qty: 1</option>
+                                            <option>Qty: 2</option>
+                                            <option>Qty: 3</option>
+                                            <option>Qty: 4</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-sm">
+                                        <button class="btn btn-success w-100" type="button">
+                                            <i class="bi bi-cart-plus me-2"></i>Add to Cart
+                                        </button>
+                                    </div>
+
+                                    <div class="col-sm">
+                                        <button class="btn btn-buy w-100" type="button">
+                                            <i class="bi bi-lightning-charge-fill me-2"></i>Buy Now
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="row g-2 mt-1">
+                                    <div class="col-md-4">
+                                        <a class="btn btn-outline-secondary w-100" href="#">
+                                            <i class="bi bi-arrow-left me-2"></i>Back to Books
+                                        </a>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <button class="btn btn-outline-danger w-100" type="button">
+                                            <i class="bi bi-heart me-2"></i>Wishlist
+                                        </button>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <button class="btn btn-outline-primary w-100" type="button">
+                                            <i class="bi bi-arrow-left-right me-2"></i>Compare
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="premium-card section-card" aria-label="Book information">
+                <ul class="nav nav-tabs" id="bookTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="description-tab"
+                                data-bs-toggle="tab" data-bs-target="#description-pane"
+                                type="button" role="tab" aria-controls="description-pane"
+                                aria-selected="true">
+                            Description
+                        </button>
+                    </li>
+
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="specifications-tab"
+                                data-bs-toggle="tab" data-bs-target="#specifications-pane"
+                                type="button" role="tab" aria-controls="specifications-pane"
+                                aria-selected="false">
+                            Specifications
+                        </button>
+                    </li>
+
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="reviews-tab"
+                                data-bs-toggle="tab" data-bs-target="#reviews-pane"
+                                type="button" role="tab" aria-controls="reviews-pane"
+                                aria-selected="false">
+                            Reviews
+                        </button>
+                    </li>
+
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="author-tab"
+                                data-bs-toggle="tab" data-bs-target="#author-pane"
+                                type="button" role="tab" aria-controls="author-pane"
+                                aria-selected="false">
+                            Author
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="bookTabsContent">
+                    <div class="tab-pane fade show active" id="description-pane"
+                         role="tabpanel" aria-labelledby="description-tab" tabindex="0">
+                        <h2 class="h5 fw-bold">Build better habits, one small change at a time</h2>
+                        <p>
+                            Atomic Habits offers a clear and practical approach to building good habits
+                            and breaking unwanted ones. James Clear explains that lasting improvement
+                            does not depend on dramatic transformation. It begins with small actions
+                            repeated consistently.
+                        </p>
+                        <p>
+                            Through behavioural science, relatable examples and simple strategies,
+                            this book helps readers design better systems, overcome a lack of motivation
+                            and create an environment that makes positive habits easier to maintain.
+                        </p>
+
+                        <h3 class="h6 fw-bold mt-4">Key Highlights</h3>
+                        <ul class="highlight-list mb-0">
+                            <li>Learn the four-step habit-building framework.</li>
+                            <li>Make good habits obvious, attractive, easy and satisfying.</li>
+                            <li>Understand why identity-based habits create lasting change.</li>
+                            <li>Recover quickly when routines are interrupted.</li>
+                            <li>Build systems that support continuous personal improvement.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-pane fade" id="specifications-pane"
+                         role="tabpanel" aria-labelledby="specifications-tab" tabindex="0">
+                        <div class="table-responsive">
+                            <table class="table table-striped specification-table align-middle mb-0">
+                                <tbody>
+                                    <tr><th scope="row">Author</th><td>James Clear</td></tr>
+                                    <tr><th scope="row">Publisher</th><td>Avery Publishing Group</td></tr>
+                                    <tr><th scope="row">Language</th><td>English</td></tr>
+                                    <tr><th scope="row">Edition</th><td>First Edition</td></tr>
+                                    <tr><th scope="row">ISBN-13</th><td>978-0735211292</td></tr>
+                                    <tr><th scope="row">Pages</th><td>320</td></tr>
+                                    <tr><th scope="row">Category</th><td>Self-Help and Personal Development</td></tr>
+                                    <tr><th scope="row">Binding</th><td>Hardcover</td></tr>
+                                    <tr><th scope="row">Publication Year</th><td>2018</td></tr>
+                                    <tr><th scope="row">Weight</th><td>540 grams</td></tr>
+                                    <tr><th scope="row">Dimensions</th><td>23.5 × 16 × 2.8 cm</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="reviews-pane"
+                         role="tabpanel" aria-labelledby="reviews-tab" tabindex="0">
+                        <div class="row align-items-center g-4">
+                            <div class="col-md-4">
+                                <div class="reviews-summary">
+                                    <div class="rating-large">4.8</div>
+                                    <div class="rating-stars my-2">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-half"></i>
+                                    </div>
+                                    <div class="text-muted">Based on 12,486 reviews</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-8">
+                                <h2 class="h5 fw-bold">Readers love its practical approach</h2>
+                                <p class="mb-0 text-secondary">
+                                    Most readers appreciate the book's clear explanations, useful
+                                    examples and simple habit-building strategies that can be applied
+                                    immediately.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="author-pane"
+                         role="tabpanel" aria-labelledby="author-tab" tabindex="0">
+                        <div class="author-box">
+                            <div class="author-avatar">JC</div>
+                            <div>
+                                <h2 class="h5 fw-bold">James Clear</h2>
+                                <p>
+                                    James Clear is an author and speaker focused on habits,
+                                    decision-making and continuous improvement. His work translates
+                                    complex ideas from psychology and behavioural science into
+                                    practical strategies for everyday life.
+                                </p>
+                                <p class="mb-0">
+                                    Atomic Habits became an international bestseller and is widely
+                                    recommended by readers, educators, entrepreneurs and professional
+                                    teams around the world.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-5" aria-labelledby="why-buy-title">
+                <h2 class="section-title" id="why-buy-title">Why Buy This Book?</h2>
+
+                <div class="row g-3">
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="benefit-card">
+                            <i class="bi bi-award"></i>
+                            <h3>Best Seller</h3>
+                            <p>Internationally trusted title</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="benefit-card">
+                            <i class="bi bi-truck"></i>
+                            <h3>Free Delivery</h3>
+                            <p>No shipping charges</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="benefit-card">
+                            <i class="bi bi-shield-lock"></i>
+                            <h3>Secure Payment</h3>
+                            <p>Protected checkout process</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="benefit-card">
+                            <i class="bi bi-arrow-repeat"></i>
+                            <h3>Easy Returns</h3>
+                            <p>Simple seven-day returns</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="benefit-card">
+                            <i class="bi bi-star"></i>
+                            <h3>Top Rated</h3>
+                            <p>Loved by verified readers</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="benefit-card">
+                            <i class="bi bi-box-seam"></i>
+                            <h3>Safe Packing</h3>
+                            <p>Damage-resistant packaging</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-5" id="customer-reviews" aria-labelledby="reviews-title">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+                    <h2 class="section-title mb-0" id="reviews-title">Customer Reviews</h2>
+                    <button class="btn btn-outline-success" type="button">
+                        <i class="bi bi-pencil-square me-2"></i>Write a Review
+                    </button>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <article class="review-card">
+                            <div class="review-header">
+                                <div class="review-avatar">AK</div>
+                                <div>
+                                    <h3 class="review-name">Arun Kumar</h3>
+                                    <div class="rating-stars small">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                    </div>
+                                    <div class="review-date">18 July 2026</div>
+                                </div>
+                            </div>
+                            <div class="verified-badge mt-3">
+                                <i class="bi bi-patch-check-fill me-1"></i>Verified Purchase
+                            </div>
+                            <p class="review-text">
+                                A practical and easy-to-understand book. The habit tracking ideas
+                                helped me create a consistent morning routine within a few weeks.
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="review-card">
+                            <div class="review-header">
+                                <div class="review-avatar">SP</div>
+                                <div>
+                                    <h3 class="review-name">Sneha Prakash</h3>
+                                    <div class="rating-stars small">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-half"></i>
+                                    </div>
+                                    <div class="review-date">06 July 2026</div>
+                                </div>
+                            </div>
+                            <div class="verified-badge mt-3">
+                                <i class="bi bi-patch-check-fill me-1"></i>Verified Purchase
+                            </div>
+                            <p class="review-text">
+                                The examples are realistic and the chapters are well structured.
+                                It is especially useful for students and working professionals.
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="review-card">
+                            <div class="review-header">
+                                <div class="review-avatar">RM</div>
+                                <div>
+                                    <h3 class="review-name">Rahul Menon</h3>
+                                    <div class="rating-stars small">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                    </div>
+                                    <div class="review-date">27 June 2026</div>
+                                </div>
+                            </div>
+                            <div class="verified-badge mt-3">
+                                <i class="bi bi-patch-check-fill me-1"></i>Verified Purchase
+                            </div>
+                            <p class="review-text">
+                                Excellent print quality and secure packaging. The book gives a
+                                simple system instead of temporary motivation. Highly recommended.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-5" aria-labelledby="related-title">
+                <h2 class="section-title" id="related-title">Related Books</h2>
+
+                <div class="row g-4">
+                    <div class="col-sm-6 col-lg-3">
+                        <article class="card related-book-card">
+                            <div class="related-image-wrap">
+                                <img class="related-image"
+                                     src="src_book_img/Thinking_fast_and_slow.jpg"
+                                     alt="Thinking Fast and Slow book cover">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="related-title">Thinking, Fast and Slow</h3>
+                                <p class="related-author">Daniel Kahneman</p>
+                                <p class="related-price">₹449</p>
+                                <a class="btn btn-outline-success w-100" href="#">View Details</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-3">
+                        <article class="card related-book-card">
+                            <div class="related-image-wrap">
+                                <img class="related-image"
+                                     src="src_book_img/Power_Of_Habit.png"
+                                     alt="The Power of Habit book cover">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="related-title">The Power of Habit</h3>
+                                <p class="related-author">Charles Duhigg</p>
+                                <p class="related-price">₹399</p>
+                                <a class="btn btn-outline-success w-100" href="#">View Details</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-3">
+                        <article class="card related-book-card">
+                            <div class="related-image-wrap">
+                                <img class="related-image"
+                                     src="src_book_img/Deep_and_work.jpg"
+                                     alt="Deep Work book cover">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="related-title">Deep Work</h3>
+                                <p class="related-author">Cal Newport</p>
+                                <p class="related-price">₹479</p>
+                                <a class="btn btn-outline-success w-100" href="#">View Details</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-3">
+                        <article class="card related-book-card">
+                            <div class="related-image-wrap">
+                                <img class="related-image"
+                                     src="src_book_img/subtle_art_of_not_giving_fuck.png"
+                                     alt="The Subtle Art of Not Giving a F book cover">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="related-title">The Subtle Art of Not Giving a F*ck</h3>
+                                <p class="related-author">Mark Manson</p>
+                                <p class="related-price">₹369</p>
+                                <a class="btn btn-outline-success w-100" href="#">View Details</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="newsletter" aria-labelledby="newsletter-title">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-6">
+                        <h2 class="h3 mb-2" id="newsletter-title">Discover your next great read</h2>
+                        <p>
+                            Receive personalised recommendations, new arrivals and exclusive
+                            bookstore offers in your inbox.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <form>
+                            <label class="visually-hidden" for="newsletter-email">Email address</label>
+                            <div class="input-group">
+                                <input class="form-control" id="newsletter-email" type="email"
+                                       placeholder="Enter your email address" required>
+                                <button class="btn btn-success px-4" type="submit">
+                                    Subscribe
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <a class="navbar-brand d-inline-flex align-items-center mb-3" href="#">
+                        <span class="brand-icon"><i class="bi bi-book-half"></i></span>
+                        Online Book Store
+                    </a>
+                    <p class="footer-contact">
+                        Your trusted destination for bestsellers, academic books, timeless
+                        classics and inspiring reads from authors around the world.
+                    </p>
+
+                    <div class="mt-3">
+                        <a class="social-link" href="#" aria-label="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a class="social-link" href="#" aria-label="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a class="social-link" href="#" aria-label="Twitter">
+                            <i class="bi bi-twitter-x"></i>
+                        </a>
+                        <a class="social-link" href="#" aria-label="YouTube">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-2">
+                    <h2 class="footer-title">Quick Links</h2>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">All Books</a></li>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Best Sellers</a></li>
+                        <li><a href="#">Authors</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-lg-2">
+                    <h2 class="footer-title">Customer Support</h2>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Centre</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4">
+                    <h2 class="footer-title">Contact Information</h2>
+                    <div class="footer-contact">
+                        <p>
+                            <i class="bi bi-geo-alt me-2 text-success"></i>
+                            42 Book Street, tiruchengodu, Tamil Nadu
+                        </p>
+                        <p>
+                            <i class="bi bi-envelope me-2 text-success"></i>
+                            support@onlinebookstore.com
+                        </p>
+                        <p>
+                            <i class="bi bi-telephone me-2 text-success"></i>
+                            +91 98765 45xxx
+                        </p>
+                        <p class="mb-0">
+                            <i class="bi bi-clock me-2 text-success"></i>
+                            Monday–Saturday, 9:00 AM–7:00 PM
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+                <span>&copy; 2026 Online Book Store. All rights reserved.</span>
+                <span>
+                    <i class="bi bi-shield-check me-1"></i>
+                    Secure shopping and protected payments
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
