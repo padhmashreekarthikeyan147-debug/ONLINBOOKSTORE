@@ -1,14 +1,22 @@
+<footer class="bg-dark text-white text-center p-4 mt-5">
+
 <h4>Subscribe to our Newsletter</h4>
 
 <form action="{% url 'subscribe' %}" method="POST">
-    {% csrf_token %}
-    <input
-        type="email"
-        name="email"
-        placeholder="Enter your email"
-        required>
 
-    <button type="submit">
-        Subscribe
-    </button>
+{% csrf_token %}
+
+<input
+type="email"
+name="email"
+class="form-control mb-2"
+placeholder="Enter Email"
+required>
+
+<button class="btn btn-primary">
+Subscribe
+</button>
+
 </form>
+
+</footer>
