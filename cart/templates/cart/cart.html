@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+</head>
+<body>
+
+<h1>Shopping Cart</h1>
+
+{% if items %}
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Book</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Total</th>
+        <th>Action</th>
+    </tr>
+
+    {% for item in items %}
+    <tr>
+        <td>{{ item.book.title }}</td>
+        <td>₹{{ item.book.price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹{{ item.total_price }}</td>
+        <td>
+            <a href="{% url 'remove_from_cart' item.id %}">
+                Remove
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Grand Total : ₹{{ total }}</h3>
+
+{% else %}
+
+<h3>Your Cart is Empty</h3>
+
+{% endif %}
+
+</body>
+</html>
