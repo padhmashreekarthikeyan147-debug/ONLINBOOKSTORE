@@ -6,9 +6,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-    'accounts',
-    'books',
+    'book',
     'cart',
+    'checkout',
     'newsletter',
-    'ai_summary',
 ]
